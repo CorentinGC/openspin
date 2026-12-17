@@ -1,0 +1,24 @@
+# Build
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.aab
+
+# Signing: never in the repository
+*.jks
+*.keystore
+keystore.properties
+
+# Personal data: raw journals, local notes, private literals for the guard
+captures/
+.scrub-local
+MEMORY.md
+.claude/settings.local.json
+
+# Tools
+.idea/
+*.iml
+.DS_Store
+.codebase-memory/

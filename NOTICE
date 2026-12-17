@@ -1,0 +1,16 @@
+openspin
+Copyright (C) 2026 CorentinGC and contributors
+Licensed under the GNU General Public License, version 3. See LICENSE.
+
+Prior art
+---------
+orangecar, https://github.com/sbuysse/orangecar (GPL-3.0)
+  Source of the packet layout, the handshake and the timing used by protocol/.
+MOTO-HUB, https://github.com/vincenzobpt/MOTO-HUB (AGPL-3.0)
+  Read as documentation only. No code was copied from it.
+
+Trademarks
+----------
+Alpine, Renault, Bosch, mySPIN, Android and Android Auto are trademarks of their owners. openspin is
+an independent project: it is not affiliated with, endorsed by or supported by any of them. The names
+are used only to say what the software is compatible with.
