@@ -5,6 +5,9 @@ updates:
     schedule: { interval: monthly }
     groups:
       gradle: { patterns: ["*"] }
+    ignore:
+      # 2026.12.00 and later need SDK platform 37.1. Remove this when compileSdk moves.
+      - dependency-name: androidx.compose:compose-bom
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
