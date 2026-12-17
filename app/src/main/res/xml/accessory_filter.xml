@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No attribute: matches every accessory. The names real cars announce are still unknown;
+     narrow this once vehicle reports list them. -->
+<resources>
+    <usb-accessory />
+</resources>

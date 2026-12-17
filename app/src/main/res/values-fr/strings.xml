@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="subtitle">Sonde mySPIN, expérimentale</string>
+    <string name="parked_only">À l’arrêt uniquement. Jamais en conduisant.</string>
+    <string name="phase_idle">Non connecté</string>
+    <string name="phase_idle_help">Branchez le téléphone à la voiture avec un câble de données, ouvrez mySPIN sur l’écran de la voiture, puis démarrez.</string>
+    <string name="phase_no_car">Aucune voiture détectée</string>
+    <string name="phase_no_car_help">Vérifiez que le câble transmet les données, que la voiture est allumée et que mySPIN est ouvert sur son écran. Puis réessayez.</string>
+    <string name="phase_denied">Accès USB refusé</string>
+    <string name="phase_denied_help">Démarrez à nouveau et acceptez la demande d’accès USB.</string>
+    <string name="phase_talking">Voiture détectée, dialogue en cours…</string>
+    <string name="phase_talking_help">Si cela dure plus d’une minute, arrêtez et partagez le journal : il montre où la voiture s’est bloquée.</string>
+    <string name="phase_running">La voiture affiche notre image</string>
+    <string name="phase_running_help">Regardez l’écran de la voiture et suivez ses consignes jusqu’à « Terminé ».</string>
+    <string name="phase_ended">Session terminée</string>
+    <string name="phase_ended_help">Partagez le journal pour faire avancer le projet.</string>
+    <string name="start">Démarrer</string>
+    <string name="stop">Arrêter</string>
+    <string name="start_fake">Fausse voiture (debug)</string>
+    <string name="share">Partager le journal</string>
+    <string name="share_note">Numéro de série, textes lisibles et données du véhicule sont masqués. Rien n’est envoyé sans vous.</string>
+    <string name="row_accessory">Nom USB</string>
+    <string name="row_version">Version mySPIN</string>
+    <string name="row_screen">Écran</string>
+    <string name="row_frames">Images envoyées</string>
+    <string name="row_unknown">Messages inconnus</string>
+    <string name="row_warning">Dernière alerte</string>
+    <string name="row_error">Erreur</string>
+    <string name="notification">Dialogue avec la voiture</string>
+    <string name="step_wait">Ne touchez pas l’écran</string>
+    <string name="step_touch">Touchez la cible %1$d</string>
+    <string name="step_slide">Glissez de 1 à 2</string>
+    <string name="step_done">Terminé. Arrêtez et partagez le journal.</string>
+</resources>
