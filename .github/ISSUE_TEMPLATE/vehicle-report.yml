@@ -1,0 +1,50 @@
+name: Vehicle report / Rapport de véhicule
+description: Tell us what happened in your car, success or failure. Le français est bienvenu.
+title: "[Car] "
+labels: [vehicle-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Guide: [English](https://github.com/CorentinGC/openspin/blob/main/docs/car-test.md) · [Français](https://github.com/CorentinGC/openspin/blob/main/docs/car-test.fr.md).
+        This page is public: no plate, VIN, address or face. Page publique : ni plaque, ni VIN, ni adresse, ni visage.
+  - type: input
+    id: car
+    attributes:
+      label: Car and year / Voiture et année
+      placeholder: Alpine A110, 2019
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result / Résultat
+      options:
+        - No car detected / Aucune voiture détectée
+        - Detected, then stuck / Détectée, puis bloquée
+        - Session ended with an error / Session terminée avec une erreur
+        - Picture displayed / Image affichée
+        - Picture displayed and all touches done / Image affichée et toutes les touches faites
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Phone, Android and openspin versions / Téléphone, versions d'Android et d'openspin
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: What you saw and tried / Ce que vous avez vu et essayé
+      description: Car screen messages, cable, USB port, order of the steps. / Messages de la voiture, câble, prise USB, ordre des étapes.
+    validations: { required: true }
+  - type: textarea
+    id: journal
+    attributes:
+      label: Journal and photo / Journal et photo
+      description: Drop the files here (zip the journal if GitHub refuses it). / Déposez les fichiers ici (en zip si GitHub refuse le journal).
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / Vie privée
+      options:
+        - label: I read what a journal contains (docs/privacy.md) and checked my files. / J'ai lu ce que contient un journal et vérifié mes fichiers.
+          required: true

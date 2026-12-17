@@ -1,0 +1,14 @@
+name: Idea
+description: Suggest a feature or a protocol lead.
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would it let you do?
+    validations: { required: true }
+  - type: textarea
+    id: lead
+    attributes:
+      label: How could it work? (optional)
+      description: Links are welcome. No APK, SDK or decompiled code.

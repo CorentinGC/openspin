@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or discussion
+    url: https://github.com/CorentinGC/openspin/discussions
+    about: English or French, no technical knowledge needed.
+  - name: Security problem, or personal data published by mistake
+    url: https://github.com/CorentinGC/openspin/security/advisories/new
+    about: Private report, only the maintainer sees it.
