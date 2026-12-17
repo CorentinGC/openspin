@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew -q :protocol:test:*)",
+      "Bash(./gradlew -q :fake-car:*)",
+      "Bash(./gradlew -q :app:*)",
+      "Bash(./gradlew -q build)",
+      "Bash(./gradlew build)",
+      "Bash(scripts/check-anonymity.sh)",
+      "Bash(scripts/test-guard.sh)",
+      "Bash(fake-car/build/install/fake-car/bin/fake-car decode:*)"
+    ]
+  }
+}

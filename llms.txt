@@ -1,0 +1,18 @@
+# openspin
+
+> Open-source Android app that speaks Bosch mySPIN to car screens over USB, starting with the Alpine A110. Experimental: works with the bundled simulator, never tested in a real car.
+
+## Docs
+
+- [AGENTS.md](AGENTS.md): rules and commands for coding agents
+- [Protocol](docs/protocol.md): packets, messages, handshake, status of each fact
+- [Architecture](docs/architecture.md): modules, session flow, traps
+- [Development](docs/development.md): setup, simulator, journal decoder, release
+- [Roadmap](docs/roadmap.md): current step and what it decides
+
+## Optional
+
+- [Car test](docs/car-test.md): guide for car owners
+- [Privacy](docs/privacy.md): what a journal contains
+- [Legal](docs/legal.md): licences and limits
+- [Decisions](docs/decisions/0001-foundations.md): choices and reasons
