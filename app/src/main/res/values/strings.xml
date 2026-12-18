@@ -25,6 +25,7 @@
     <string name="row_version">mySPIN version</string>
     <string name="row_screen">Screen</string>
     <string name="row_frames">Pictures sent</string>
+    <string name="row_touches">Touches</string>
     <string name="row_unknown">Unknown messages</string>
     <string name="row_warning">Last warning</string>
     <string name="row_error">Error</string>

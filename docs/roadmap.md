@@ -2,19 +2,20 @@
 
 | Step | State |
 |---|---|
-| 1. Protocol, simulator, probe app | done, simulator only |
-| 2. A real car answers | **current: needs owners**, [how to help](car-test.md) |
-| 3. Decode touch | needs a journal from step 2 |
-| 4. First useful screen (map or music) | waits for steps 2 and 3 |
+| 1. Protocol, simulator, probe app | done |
+| 2. A real car answers | done on an A110; other cars [welcome](car-test.md) |
+| 3. Decode touch | done, one finger |
+| 4. Show phone apps (navigation, music) on the car screen | **current: studying an Android Auto relay** |
 | 5. Relay box, to drop the cable | idea, not started |
 
-## What step 2 decides
+## Step 4
 
-- **The picture appears:** we design the real app.
-- **The car answers and stops:** the journal shows where, and we fix the handshake.
-- **No car is detected:** the car may look for something else on USB. Knowing what the original app
-  declared would be the next lead.
+The idea: openspin acts as an Android Auto head unit on the phone, and sends its picture to the car
+over mySPIN, so navigation and music apps work as they do in a car with Android Auto. Before any
+code, we check licences and whether this needs material from Google that cannot be published. The
+result will be written in [decisions/](decisions/). If it cannot be done cleanly, the fallback is an
+openspin home screen with music controls.
 
 ## Out of scope
 
-iPhone, Android Auto emulation, the Play Store, anything that modifies the car.
+iPhone, the Play Store, anything that modifies the car.

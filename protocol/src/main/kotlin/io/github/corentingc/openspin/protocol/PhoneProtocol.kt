@@ -30,6 +30,14 @@ data class CarScreen(
             (preferredCompression == 0 && compressionCapabilities == 0)
 }
 
+enum class TouchAction(val code: Int) {
+    DOWN(1), UP(2), MOVE(3);
+
+    companion object {
+        fun of(code: Int): TouchAction? = entries.firstOrNull { it.code == code }
+    }
+}
+
 sealed interface ProtocolEvent {
     data class VersionReceived(val version: CarVersion) : ProtocolEvent
     data class ScreenReceived(val screen: CarScreen) : ProtocolEvent
@@ -39,7 +47,10 @@ sealed interface ProtocolEvent {
     /** Something unexpected that does not end the session. */
     data class Warning(val message: String) : ProtocolEvent
 
-    /** A message nobody has documented yet, touch input included. */
+    /** A finger on the car screen, in pixels of the screen the car described. */
+    data class Touch(val action: TouchAction, val x: Int, val y: Int) : ProtocolEvent
+
+    /** A message nobody has documented yet. */
     data class Unhandled(val packet: Packet) : ProtocolEvent
 }
 
@@ -103,6 +114,7 @@ class PhoneProtocol(
         MessageType.SET_PIXEL_FORMAT -> onPixelFormat(reader)
         MessageType.SET_COMPRESSION -> onCompression(reader)
         MessageType.FRAME_REQUEST -> onFrameRequest()
+        MessageType.TOUCH -> onTouch(packet, reader)
         MessageType.PING -> {
             reply(MessageType.PONG, PayloadWriter().i32(reader.i32()))
             emptyList()
@@ -114,6 +126,16 @@ class PhoneProtocol(
         MessageType.VEHICLE_DATA,
         MessageType.V2_INIT_EXTRA -> emptyList()
         else -> listOf(ProtocolEvent.Unhandled(packet))
+    }
+
+    /** Layout confirmed on an Alpine A110 with one finger: count, then action, x, y and an i32 per finger. */
+    private fun onTouch(packet: Packet, reader: PayloadReader): List<ProtocolEvent> {
+        val fingers = reader.u8()
+        val action = TouchAction.of(reader.u8())
+        val x = reader.u16()
+        val y = reader.u16()
+        if (fingers != 1 || action == null) return listOf(ProtocolEvent.Unhandled(packet))
+        return listOf(ProtocolEvent.Touch(action, x, y))
     }
 
     private fun onVersion(reader: PayloadReader): List<ProtocolEvent> {

@@ -86,6 +86,19 @@ class PhoneProtocolTest {
     }
 
     @Test
+    fun `touch is decoded as recorded on an A110, other shapes stay unhandled`() {
+        version(1, 1); init()
+        fun touch(fingers: Int, action: Int, x: Int, y: Int) =
+            car(MessageType.TOUCH, PayloadWriter().u8(fingers).u8(action).u16(x).u16(y).i32(0)).single()
+        assertEquals(ProtocolEvent.Touch(TouchAction.DOWN, 60, 73), touch(1, 1, 60, 73))
+        assertEquals(ProtocolEvent.Touch(TouchAction.UP, 60, 73), touch(1, 2, 60, 73))
+        assertEquals(ProtocolEvent.Touch(TouchAction.MOVE, 676, 75), touch(1, 3, 676, 75))
+        assertTrue(touch(2, 1, 1, 1) is ProtocolEvent.Unhandled)
+        assertTrue(touch(1, 9, 1, 1) is ProtocolEvent.Unhandled)
+        assertTrue(sent.none { it.type == MessageType.TOUCH })
+    }
+
+    @Test
     fun `newer minor version and other compression only warn`() {
         assertTrue(version(1, 9).last() is ProtocolEvent.Warning)
         assertTrue(init(compression = 2, capabilities = 2).any { it is ProtocolEvent.Warning })

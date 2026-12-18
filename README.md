@@ -15,8 +15,8 @@ English · [Français](README.fr.md)
 </div>
 
 > [!WARNING]
-> **Experimental. It has never been tested in a real car.** It works against the simulator in this
-> repository, which is built from what other projects published. Use it parked, never while driving.
+> **Experimental.** The probe works in one Alpine A110: the car displays its picture and sends touches
+> back. Nothing else is built yet. Use it parked, never while driving.
 
 ## Why
 
@@ -40,8 +40,8 @@ Maps, music and the rest come after a car has answered: see the [roadmap](docs/r
 
 | Car | Connects | Picture | Touch |
 |---|---|---|---|
-| Simulator (`fake-car`) | yes | yes | not simulated |
-| Alpine A110 with a mySPIN menu | **to test** | to test | to test |
+| Simulator (`fake-car`) | yes | yes | yes |
+| [Alpine A110](https://github.com/CorentinGC/openspin/issues/2) | **yes** | **yes** | **yes** |
 | Other mySPIN cars and motorcycles | to test | to test | to test |
 
 Own one? Ten minutes and a USB cable are enough: follow the [car test guide](docs/car-test.md).

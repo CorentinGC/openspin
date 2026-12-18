@@ -11,9 +11,8 @@
 </div>
 
 > [!WARNING]
-> **Expérimental. Jamais testé dans une vraie voiture.** L'app fonctionne avec le simulateur de ce
-> dépôt, construit à partir de ce que d'autres projets ont publié. À l'arrêt uniquement, jamais en
-> conduisant.
+> **Expérimental.** La sonde fonctionne dans une Alpine A110 : la voiture affiche son image et renvoie
+> les touches. Rien d'autre n'est encore construit. À l'arrêt uniquement, jamais en conduisant.
 
 ## Pourquoi
 

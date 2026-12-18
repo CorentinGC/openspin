@@ -27,8 +27,11 @@ enum class Scenario {
     /** Unplugs after the third frame. */
     UNPLUG,
 
-    /** Mixes undocumented messages with the frames, as touch input will. */
+    /** Mixes undocumented messages with the frames. */
     UNKNOWN_MESSAGES,
+
+    /** Taps between frames, in the layout an A110 uses. */
+    TOUCH,
 }
 
 /** Car side of the dialogue, as prior art describes it. It proves our phone side, not a real car. */
@@ -68,6 +71,11 @@ class FakeCar(
         for (index in 1..count) {
             if (scenario == Scenario.UNKNOWN_MESSAGES) {
                 send(UNDOCUMENTED_TYPE, PayloadWriter().u8(1).u16(index * 10).u16(index * 5))
+            }
+            if (scenario == Scenario.TOUCH) {
+                for (action in listOf(1, 2)) {
+                    send(MessageType.TOUCH, PayloadWriter().u8(1).u8(action).u16(index * 10).u16(index * 5).i32(0))
+                }
             }
             send(MessageType.FRAME_REQUEST, PayloadWriter().u16(0).u16(0).u16(width).u16(height).u8(1))
             onFrame(index, jpegOf(expect(MessageType.FRAME)))

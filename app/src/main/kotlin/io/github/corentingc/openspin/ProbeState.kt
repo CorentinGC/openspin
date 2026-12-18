@@ -16,6 +16,8 @@ data class ProbeState(
     val screen: String? = null,
     val framesSent: Int = 0,
     val unknownMessages: Int = 0,
+    val touches: Int = 0,
+    val lastTouch: String? = null,
     val warning: String? = null,
     val error: String? = null,
     val journal: File? = null,

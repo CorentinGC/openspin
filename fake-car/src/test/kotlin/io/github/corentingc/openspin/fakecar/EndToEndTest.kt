@@ -4,6 +4,7 @@ package io.github.corentingc.openspin.fakecar
 import io.github.corentingc.openspin.protocol.CarSession
 import io.github.corentingc.openspin.protocol.Journal
 import io.github.corentingc.openspin.protocol.ProtocolEvent
+import io.github.corentingc.openspin.protocol.TouchAction
 import io.github.corentingc.openspin.protocol.ProtocolException
 import java.io.EOFException
 import java.io.IOException
@@ -70,6 +71,17 @@ class EndToEndTest {
     fun `unplugging ends the session`() {
         play(Scenario.UNPLUG)
         assertEquals(3, frames.size)
+    }
+
+    @Test
+    fun `touches reach the phone and the summary`() {
+        play(Scenario.TOUCH, maxFrames = 2)
+        assertEquals(2, frames.size)
+        val touches = events.filterIsInstance<ProtocolEvent.Touch>()
+        assertEquals(listOf(TouchAction.DOWN, TouchAction.UP, TouchAction.DOWN, TouchAction.UP), touches.map { it.action })
+        assertEquals(20 to 10, touches.last().x to touches.last().y)
+        val summary = JournalSummary.of(journal.toString().lineSequence())
+        assertTrue(summary, "start × 4: down 10,5  up 10,5  down 20,10  up 20,10" in summary)
     }
 
     @Test

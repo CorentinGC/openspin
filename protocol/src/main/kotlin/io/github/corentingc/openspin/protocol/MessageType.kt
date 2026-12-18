@@ -16,6 +16,7 @@ object MessageType {
     const val SET_COMPRESSION_ACK = 24
     const val FRAME_REQUEST = 25
     const val FRAME = 26
+    const val TOUCH = 33
     const val CLIENT_STATE = 35
     const val SERVER_STATE = 36
     const val SUBSCRIBE_VEHICLE_DATA = 54
@@ -42,6 +43,7 @@ object MessageType {
         SET_COMPRESSION_ACK to "SetCompressionAck",
         FRAME_REQUEST to "FrameRequest",
         FRAME to "Frame",
+        TOUCH to "Touch",
         CLIENT_STATE to "ClientState",
         SERVER_STATE to "ServerState",
         SUBSCRIBE_VEHICLE_DATA to "SubscribeVehicleData",

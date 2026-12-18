@@ -31,6 +31,7 @@ class ProbeService : Service() {
     private var link: CarLink? = null
     private var session: CarSession? = null
     private var journal: Journal? = null
+    @Volatile private var pattern: TestPattern? = null
     private var isStarted = false
 
     private val unplugged = object : BroadcastReceiver() {
@@ -101,6 +102,7 @@ class ProbeService : Service() {
         record.note("link", "accessory" to opened.name)
         Probe.update { it.copy(accessory = opened.name) }
         val pattern = TestPattern(this) { step -> record.note("step", "name" to step.name) }
+        this.pattern = pattern
         session = CarSession(opened.input, opened.output, record, pattern, SessionListener(record)).also { it.start() }
     }
 
@@ -132,6 +134,10 @@ class ProbeService : Service() {
                 is ProtocolEvent.Warning -> {
                     record.note("warning", "message" to event.message)
                     Probe.update { it.copy(warning = event.message) }
+                }
+                is ProtocolEvent.Touch -> {
+                    pattern?.touchAt(event.x, event.y)
+                    Probe.update { it.copy(touches = it.touches + 1, lastTouch = "${event.x}, ${event.y}") }
                 }
                 is ProtocolEvent.Unhandled -> Probe.update { it.copy(unknownMessages = it.unknownMessages + 1) }
                 ProtocolEvent.Ready -> record.note("ready")

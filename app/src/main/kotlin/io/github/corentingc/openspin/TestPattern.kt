@@ -25,6 +25,12 @@ class TestPattern(
     private var bitmap: Bitmap? = null
     private var lastStep: TouchSequence.Step? = null
     private var frameIndex = 0
+    @Volatile private var lastTouch: Pair<Float, Float>? = null
+
+    /** Shows where the car says the finger is, to check the coordinates by eye. */
+    fun touchAt(x: Int, y: Int) {
+        lastTouch = x.toFloat() to y.toFloat()
+    }
 
     override fun render(width: Int, height: Int): ByteArray {
         val now = SystemClock.elapsedRealtime()
@@ -54,6 +60,7 @@ class TestPattern(
             width / 2 to height / 2,
         )
         centres.forEachIndexed { index, (x, y) -> drawTarget(canvas, x, y, unit, index + 1, isActive(step, index + 1)) }
+        lastTouch?.let { (x, y) -> drawTouch(canvas, x, y, unit) }
 
         paint.color = Color.WHITE
         paint.textSize = fitText(instruction(step), width * 0.8f, unit)
@@ -86,6 +93,16 @@ class TestPattern(
         paint.color = if (isActive) Color.BLACK else Color.WHITE
         paint.textSize = unit * 1.4f
         canvas.drawText("$number", x, y + unit * 0.5f, paint)
+    }
+
+    private fun drawTouch(canvas: Canvas, x: Float, y: Float, unit: Float) {
+        paint.color = Color.WHITE
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = unit * 0.15f
+        canvas.drawCircle(x, y, unit * 0.6f, paint)
+        canvas.drawLine(x - unit, y, x + unit, y, paint)
+        canvas.drawLine(x, y - unit, x, y + unit, paint)
+        paint.style = Paint.Style.FILL
     }
 
     private fun isActive(step: TouchSequence.Step, number: Int) =

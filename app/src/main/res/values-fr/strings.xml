@@ -23,6 +23,7 @@
     <string name="row_version">Version mySPIN</string>
     <string name="row_screen">Écran</string>
     <string name="row_frames">Images envoyées</string>
+    <string name="row_touches">Touches</string>
     <string name="row_unknown">Messages inconnus</string>
     <string name="row_warning">Dernière alerte</string>
     <string name="row_error">Erreur</string>

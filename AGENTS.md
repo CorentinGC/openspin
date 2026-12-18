@@ -1,7 +1,8 @@
 # openspin, for coding agents
 
 Open-source Android app speaking Bosch mySPIN to car screens over USB. Public repository, GPL-3.0.
-Never tested in a real car: do not write or imply otherwise.
+Tested in one car only, an Alpine A110 (probe: picture and touch). Claim nothing beyond
+`docs/protocol.md`.
 
 ## Read only what the task needs
 

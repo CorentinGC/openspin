@@ -36,7 +36,8 @@ Options: `--port`, `--size 800x480`, `--frames 100`, and `--scenario`:
 | `TRUNCATED` | stops in the middle of a packet |
 | `SILENT` | connects and says nothing |
 | `UNPLUG` | disappears after a few pictures |
-| `UNKNOWN_MESSAGES` | also sends undocumented messages, as touch would |
+| `UNKNOWN_MESSAGES` | also sends undocumented messages |
+| `TOUCH` | taps between frames, as an A110 does |
 
 The simulator proves that both sides agree with [protocol.md](protocol.md). It does not prove that a
 real car does.

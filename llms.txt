@@ -1,6 +1,6 @@
 # openspin
 
-> Open-source Android app that speaks Bosch mySPIN to car screens over USB, starting with the Alpine A110. Experimental: works with the bundled simulator, never tested in a real car.
+> Open-source Android app that speaks Bosch mySPIN to car screens over USB, starting with the Alpine A110. Experimental: the probe works in an Alpine A110 (picture and touch).
 
 ## Docs
 

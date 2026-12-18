@@ -65,6 +65,7 @@ private fun StatusCard(state: ProbeState) {
             Detail(R.string.row_version, state.version)
             Detail(R.string.row_screen, state.screen)
             Detail(R.string.row_frames, state.framesSent.takeIf { it > 0 }?.toString())
+            Detail(R.string.row_touches, state.lastTouch?.let { last -> "${state.touches} · $last" })
             Detail(R.string.row_unknown, state.unknownMessages.takeIf { it > 0 }?.toString())
             Detail(R.string.row_warning, state.warning)
             Detail(R.string.row_error, state.error)
